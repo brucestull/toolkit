@@ -31,6 +31,7 @@ urlpatterns = [
             ]
         ),
     ),
+    path("api/", include("dj_skills.urls")),
 ]
 
 if settings.DEBUG:

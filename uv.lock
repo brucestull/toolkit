@@ -83,10 +83,11 @@ wheels = [
 
 [[package]]
 name = "dj-skills"
-version = "0.1.0"
-source = { git = "https://github.com/brucestull/dj-skills.git?rev=v0.1.0#596669585ad8e950d2169679eeef5be93cd9934b" }
+version = "0.2.0"
+source = { git = "https://github.com/brucestull/dj-skills.git?rev=v0.2.0#9cf7cf361d871019b9b2943290ef22755841b9c6" }
 dependencies = [
     { name = "django" },
+    { name = "djangorestframework" },
 ]
 
 [[package]]
@@ -249,6 +250,18 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/9d/cd/1a806a1f229c7dc53b50fe22bbebb488dbe045f57f27ba171979d352c5ca/django_test_plus-2.7.0.tar.gz", hash = "sha256:83081e56479727620b937b56af9e30d3d8bf5510b26a2ce2d6b23a7018b675d8", size = 17392, upload-time = "2026-10-13T14:12:20.729Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/50/76/5f27a2e40dd8384990de016b6a9b0993aac6e8970bc3b4f5eb4cf3808f4a/django_test_plus-2.7.0-py3-none-any.whl", hash = "sha256:a4fc9c4f66aa6e6e58312cda686b7e89f4457f5fcbb24a3037552cabf74f208c", size = 15300, upload-time = "2026-10-13T14:12:19.422Z" },
+]
+
+[[package]]
+name = "djangorestframework"
+version = "3.18.3"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "django" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/8d/b2/1cee76b188301f7d03169ca77fab2b3d3ec5d01b3469189f944af2d7f11a/djangorestframework-3.18.3.tar.gz", hash = "sha256:446a9b352e7eff630421ab3f2328bd2401b109a9470afa4a31189994911ed030", size = 923563, upload-time = "2026-10-06T21:33:51.521Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c4/dd/de5f4543765bec94e036a5e9593a42f8fa7efec8de78eb56b9ca834385f3/djangorestframework-3.18.3-py3-none-any.whl", hash = "sha256:8544bb674846731b1e3c9b309236ee1dc412905a0aa725be2ec193ca950a7d12", size = 903986, upload-time = "2026-10-06T21:33:49.917Z" },
 ]
 
 [[package]]
@@ -538,7 +551,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "blessed" },
-    { name = "dj-skills", git = "https://github.com/brucestull/dj-skills.git?rev=v0.1.0" },
+    { name = "dj-skills", git = "https://github.com/brucestull/dj-skills.git?rev=v0.2.0" },
     { name = "django", specifier = "<6.1" },
     { name = "django-browser-reload" },
     { name = "django-click" },

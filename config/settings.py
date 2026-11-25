@@ -55,6 +55,7 @@ INSTALLED_APPS += [
     "django_q",
     "django_tailwind_cli",
     "health_check",
+    "rest_framework",
 ]
 
 # Our apps
@@ -241,4 +242,14 @@ PRODUCTION_PROCESSES = {
         "BACKEND": "django_prodserver.backends.workers.django_q2.DjangoQ2Worker",
         "ARGS": {},
     },
+}
+
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework.authentication.SessionAuthentication",
+        "rest_framework.authentication.BasicAuthentication",
+    ],
+    "DEFAULT_PERMISSION_CLASSES": [
+        "rest_framework.permissions.IsAuthenticated",
+    ],
 }

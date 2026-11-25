@@ -103,4 +103,4 @@ unfixable = []
 package = false
 
 [tool.uv.sources]
-dj-skills = { git = "https://github.com/brucestull/dj-skills.git", rev = "v0.1.0" }
+dj-skills = { git = "https://github.com/brucestull/dj-skills.git", rev = "v0.2.0" }

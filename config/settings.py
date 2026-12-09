@@ -62,7 +62,10 @@ INSTALLED_APPS += [
 
 INSTALLED_APPS += [
     "dj_skills",
+    "app_tracker",
 ]
+
+LOGIN_URL = "admin:login"
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",

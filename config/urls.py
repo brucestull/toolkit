@@ -32,6 +32,7 @@ urlpatterns = [
         ),
     ),
     path("api/", include("dj_skills.urls")),
+    path("app-tracker/", include("app_tracker.urls")),
 ]
 
 if settings.DEBUG:

@@ -9,6 +9,7 @@ dev = [
 [project]
 dependencies = [
   "blessed",
+  "dj-app-tracker",
   "dj-skills",
   "django-browser-reload",
   "django-click",
@@ -104,3 +105,4 @@ package = false
 
 [tool.uv.sources]
 dj-skills = { git = "https://github.com/brucestull/dj-skills.git", rev = "v0.2.0" }
+dj-app-tracker = { git = "https://github.com/brucestull/dj-app-tracker.git", rev = "v0.1.0" }

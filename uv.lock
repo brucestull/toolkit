@@ -92,8 +92,8 @@ wheels = [
 
 [[package]]
 name = "dj-skills"
-version = "0.4.0"
-source = { git = "https://github.com/brucestull/dj-skills.git?rev=v0.4.0#b494cb3e139f930e843ee85b9ed7f7a04e7484ae" }
+version = "0.5.0"
+source = { git = "https://github.com/brucestull/dj-skills.git?rev=v0.5.0#caae789ffcedb0212fed75d574eefa5bbb848bbd" }
 dependencies = [
     { name = "django" },
     { name = "djangorestframework" },
@@ -562,7 +562,7 @@ dev = [
 requires-dist = [
     { name = "blessed" },
     { name = "dj-app-tracker", git = "https://github.com/brucestull/dj-app-tracker.git?rev=v0.1.0" },
-    { name = "dj-skills", git = "https://github.com/brucestull/dj-skills.git?rev=v0.4.0" },
+    { name = "dj-skills", git = "https://github.com/brucestull/dj-skills.git?rev=v0.5.0" },
     { name = "django", specifier = "<6.1" },
     { name = "django-browser-reload" },
     { name = "django-click" },

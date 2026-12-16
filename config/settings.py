@@ -67,6 +67,9 @@ INSTALLED_APPS += [
 
 LOGIN_URL = "admin:login"
 
+# When a new day starts on the dj-skills pages, and the times they show.
+DJ_SKILLS_TIME_ZONE = "America/New_York"
+
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",

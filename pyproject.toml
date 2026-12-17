@@ -105,4 +105,4 @@ package = false
 
 [tool.uv.sources]
 dj-app-tracker = { git = "https://github.com/brucestull/dj-app-tracker.git", rev = "v0.1.0" }
-dj-skills = { git = "https://github.com/brucestull/dj-skills.git", rev = "v0.5.0" }
+dj-skills = { git = "https://github.com/brucestull/dj-skills.git", rev = "v0.6.0" }

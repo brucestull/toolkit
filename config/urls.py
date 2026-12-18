@@ -34,6 +34,7 @@ urlpatterns = [
     path("api/", include("dj_skills.urls")),
     path("skills/", include("dj_skills.web_urls")),
     path("app-tracker/", include("app_tracker.urls")),
+    path("notes/", include("dj_encrypted_notes.urls")),
 ]
 
 if settings.DEBUG:

@@ -75,6 +75,7 @@ INSTALLED_APPS += [
     "dj_skills",
     "app_tracker",
     "dj_google_calendar",
+    "dj_encrypted_notes",
 ]
 
 LOGIN_URL = "admin:login"

@@ -63,12 +63,20 @@ INSTALLED_APPS += [
 INSTALLED_APPS += [
     "dj_skills",
     "app_tracker",
+    "dj_google_calendar",
 ]
 
 LOGIN_URL = "admin:login"
 
 # When a new day starts on the dj-skills pages, and the times they show.
 DJ_SKILLS_TIME_ZONE = "America/New_York"
+
+# Saved Google login for sync_google_calendar. Never commit it: .secrets/ is
+# ignored by git, and left out of the Docker image.
+DJ_GOOGLE_CALENDAR_TOKEN_FILE = env.str(
+    "DJ_GOOGLE_CALENDAR_TOKEN_FILE",
+    default=str(BASE_DIR / ".secrets" / "google-token.json"),
+)
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",

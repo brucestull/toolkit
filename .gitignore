@@ -140,3 +140,6 @@ cython_debug/
 
 # Custom compose options
 compose.override.yml
+
+# Login files (the Google Calendar token)
+/.secrets/

@@ -3,8 +3,8 @@ revision = 3
 requires-python = ">=3.14"
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy'",
-    "python_full_version < '3.15' and platform_python_implementation != 'PyPy'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy'",
+    "python_full_version < '3.15' and platform_python_implementation != 'PyPy'",
     "python_full_version < '3.15' and platform_python_implementation == 'PyPy'",
 ]
 
@@ -371,8 +371,8 @@ wheels = [
 
 [[package]]
 name = "dj-encrypted-notes"
-version = "0.1.0"
-source = { git = "https://github.com/brucestull/dj-encrypted-notes.git?rev=v0.1.0#5d5b2adc540bb02436fee08f9ed62cfb15a67155" }
+version = "0.1.1"
+source = { git = "https://github.com/brucestull/dj-encrypted-notes.git?rev=v0.1.1#751024f5a5a8331faf3074943b13cb910c54bbb6" }
 dependencies = [
     { name = "argon2-cffi" },
     { name = "cryptography" },
@@ -1050,7 +1050,7 @@ dev = [
 requires-dist = [
     { name = "blessed" },
     { name = "dj-app-tracker", git = "https://github.com/brucestull/dj-app-tracker.git?rev=v0.1.0" },
-    { name = "dj-encrypted-notes", git = "https://github.com/brucestull/dj-encrypted-notes.git?rev=v0.1.0" },
+    { name = "dj-encrypted-notes", git = "https://github.com/brucestull/dj-encrypted-notes.git?rev=v0.1.1" },
     { name = "dj-google-calendar", git = "https://github.com/brucestull/dj-google-calendar.git?rev=v0.1.0" },
     { name = "dj-skills", git = "https://github.com/brucestull/dj-skills.git?rev=v0.6.0" },
     { name = "django", specifier = "<6.1" },

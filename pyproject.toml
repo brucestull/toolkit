@@ -10,6 +10,7 @@ dev = [
 dependencies = [
   "blessed",
   "dj-app-tracker",
+  "dj-encrypted-notes",
   "dj-google-calendar",
   "dj-skills",
   "django-browser-reload",
@@ -108,3 +109,4 @@ package = false
 dj-app-tracker = { git = "https://github.com/brucestull/dj-app-tracker.git", rev = "v0.1.0" }
 dj-skills = { git = "https://github.com/brucestull/dj-skills.git", rev = "v0.6.0" }
 dj-google-calendar = { git = "https://github.com/brucestull/dj-google-calendar.git", rev = "v0.1.0" }
+dj-encrypted-notes = { git = "https://github.com/brucestull/dj-encrypted-notes.git", rev = "v0.1.0" }

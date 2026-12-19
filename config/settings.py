@@ -34,6 +34,17 @@ ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=[])
 
 CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=[])
 
+# HTTPS ends at Traefik, in front of Django. Traefik always writes
+# X-Forwarded-Proto itself (it ignores any value a browser sends), so Django can
+# rely on it to know when the original request used https.
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+# Send the login and CSRF cookies only over https, so they never cross the network
+# unencrypted. Turn on where the site is used through its https name: logging in
+# through the plain-http direct port (:8001 / :8002) then stops working.
+SESSION_COOKIE_SECURE = env.bool("SECURE_COOKIES", default=False)
+CSRF_COOKIE_SECURE = SESSION_COOKIE_SECURE
+
 # Application definition
 
 INSTALLED_APPS = [

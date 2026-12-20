@@ -401,6 +401,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "dj-tasks"
+version = "0.1.0"
+source = { git = "https://github.com/brucestull/dj-tasks.git?rev=v0.1.0#3e5569ab29bd0d2199dfa416ef9dce2f95bf2b21" }
+dependencies = [
+    { name = "django" },
+    { name = "djangorestframework" },
+]
+
+[[package]]
 name = "django"
 version = "6.0.10"
 source = { registry = "https://pypi.org/simple" }
@@ -1024,6 +1033,7 @@ dependencies = [
     { name = "dj-encrypted-notes" },
     { name = "dj-google-calendar" },
     { name = "dj-skills" },
+    { name = "dj-tasks" },
     { name = "django" },
     { name = "django-browser-reload" },
     { name = "django-click" },
@@ -1053,6 +1063,7 @@ requires-dist = [
     { name = "dj-encrypted-notes", git = "https://github.com/brucestull/dj-encrypted-notes.git?rev=v0.1.1" },
     { name = "dj-google-calendar", git = "https://github.com/brucestull/dj-google-calendar.git?rev=v0.1.0" },
     { name = "dj-skills", git = "https://github.com/brucestull/dj-skills.git?rev=v0.6.0" },
+    { name = "dj-tasks", git = "https://github.com/brucestull/dj-tasks.git?rev=v0.1.0" },
     { name = "django", specifier = "<6.1" },
     { name = "django-browser-reload" },
     { name = "django-click" },

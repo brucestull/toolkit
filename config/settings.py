@@ -76,12 +76,16 @@ INSTALLED_APPS += [
     "app_tracker",
     "dj_google_calendar",
     "dj_encrypted_notes",
+    "dj_tasks",
 ]
 
 LOGIN_URL = "admin:login"
 
 # When a new day starts on the dj-skills pages, and the times they show.
 DJ_SKILLS_TIME_ZONE = "America/New_York"
+
+# When a new day starts on the dj-tasks pages (Today, rollover).
+DJ_TASKS_TIME_ZONE = "America/New_York"
 
 # Saved Google login for sync_google_calendar. Never commit it: .secrets/ is
 # ignored by git, and left out of the Docker image.

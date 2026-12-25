@@ -3,6 +3,7 @@ dev = [
   "django-test-plus",
   "model-bakery",
   "pytest",
+  "pytest-cov",
   "pytest-django"
 ]
 
@@ -52,7 +53,12 @@ version_pattern = "YYYY.MM.INC1"
   'version = "{version}"'
 ]
 
+[tool.coverage.report]
+fail_under = 100
+show_missing = true
+
 [tool.coverage.run]
+branch = true
 omit = [
   "*/admin.py",
   "*/manage.py",
@@ -60,6 +66,7 @@ omit = [
   "*/tests/*",
   "conftest.py"
 ]
+source = ["config"]
 
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "config.settings"

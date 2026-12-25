@@ -1,14 +1,52 @@
-# STAGING / prod-style overrides, layered on top of compose.yml.
-# Activated per-clone by COMPOSE_FILE=compose.yml:compose.prod.yml in .env.
+# Server setup (STAGING and PROD), layered on top of compose.yml.
+# Turn on per clone with COMPOSE_FILE=compose.yml:compose.prod.yml in .env, which
+# also needs COMPOSE_PROJECT_NAME, TRAEFIK_HOST and SECRET_KEY.
+#
+# Unlike DEV, the containers do not use the source folder: they run the image
+# exactly as it was built. After `git pull`, run `docker compose build`. The only
+# thing mounted from the clone is .secrets/, read-only: the Google Calendar login
+# (google-token.json), which is not in git and not in the image.
+# Needs Docker Compose 2.24.4 or newer for !reset and !override.
+x-server-environment: &server-environment
+  DJANGO_DEBUG: "false"
+  SECRET_KEY: "${SECRET_KEY:?set SECRET_KEY in .env}"
+  # localhost is for the health check inside the container.
+  ALLOWED_HOSTS: "${TRAEFIK_HOST:?set TRAEFIK_HOST in .env},localhost"
+  CSRF_TRUSTED_ORIGINS: "https://${TRAEFIK_HOST}"
+  SECURE_COOKIES: "true"
+  # Use the packages in the image as they are, never download others.
+  UV_NO_SYNC: "1"
+
 services:
+  db:
+    volumes: !override
+      - postgres-data:/var/lib/postgresql/data/
+
+  # Styles are built into the image, so the watcher is not needed.
+  tailwind:
+    profiles: [ "dev" ]
+
+  # One-off commands only. Not started by `docker compose up`.
+  utility:
+    profiles: [ "tools" ]
+    environment: *server-environment
+    volumes: !override
+      - ./.secrets:/src/.secrets:ro
+
   web:
-    # Production entrypoint: migrate --noinput, then gunicorn via django-prodserver.
-    command: ["/src/start-web.sh"]
-    environment:
-      - "DJANGO_DEBUG=false"
-      - "ALLOWED_HOSTS=${ALLOWED_HOSTS:-}"
-      - "CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS:-}"
-      - "SECURE_COOKIES=${SECURE_COOKIES:-true}"
+    # migrate, collectstatic, then gunicorn via django-prodserver.
+    command: [ "/src/start-web.sh" ]
+    environment: *server-environment
+    volumes: !override
+      - ./.secrets:/src/.secrets:ro
+    # Reached only through Traefik, never on a port of its own.
+    ports: !reset []
+
   worker:
-    environment:
-      - "DJANGO_DEBUG=false"
+    environment: *server-environment
+    volumes: !override
+      - ./.secrets:/src/.secrets:ro
+    # Start after web is healthy, so jobs never run on a half-updated database.
+    depends_on:
+      web:
+        condition: service_healthy

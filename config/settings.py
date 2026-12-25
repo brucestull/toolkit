@@ -21,14 +21,19 @@ BASE_DIR = Path(__file__).resolve(strict=True).parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = env.str(
-    "SECRET_KEY",
-    default="django-insecure-=(q40e9#fu$uc&@7-l+@viw_-gxrd)@klz3w0)6wzv!dt2*2!4",
-)
-
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = env.bool("DJANGO_DEBUG", default=False)
+
+# SECURITY WARNING: keep the secret key used in production secret!
+if DEBUG:
+    # This key is public (it is in the repo), so only a debug site may use it.
+    SECRET_KEY = env.str(
+        "SECRET_KEY",
+        default="django-insecure-=(q40e9#fu$uc&@7-l+@viw_-gxrd)@klz3w0)6wzv!dt2*2!4",
+    )
+else:
+    # No fallback: a real site without its own key must not start.
+    SECRET_KEY = env.str("SECRET_KEY")
 
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=[])
 
@@ -41,7 +46,7 @@ SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 # Send the login and CSRF cookies only over https, so they never cross the network
 # unencrypted. Turn on where the site is used through its https name: logging in
-# through the plain-http direct port (:8001 / :8002) then stops working.
+# through a plain-http direct port (DEV has :8001) then stops working.
 SESSION_COOKIE_SECURE = env.bool("SECURE_COOKIES", default=False)
 CSRF_COOKIE_SECURE = SESSION_COOKIE_SECURE
 
@@ -88,7 +93,8 @@ DJ_SKILLS_TIME_ZONE = "America/New_York"
 DJ_TASKS_TIME_ZONE = "America/New_York"
 
 # Saved Google login for sync_google_calendar. Never commit it: .secrets/ is
-# ignored by git, and left out of the Docker image.
+# ignored by git, and left out of the Docker image. compose.prod.yml mounts it
+# read-only into the containers that need it.
 DJ_GOOGLE_CALENDAR_TOKEN_FILE = env.str(
     "DJ_GOOGLE_CALENDAR_TOKEN_FILE",
     default=str(BASE_DIR / ".secrets" / "google-token.json"),

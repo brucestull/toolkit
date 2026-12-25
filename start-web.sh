@@ -1,4 +1,7 @@
 #!/bin/sh
+# Stop here if a migration fails, instead of serving a half-updated site.
+set -e
+
 uv run --no-sync -m manage migrate --noinput
 
 # Collect static into STATIC_ROOT so WhiteNoise can serve admin/app CSS with

@@ -2,6 +2,7 @@
 *.pyc
 .*
 compose.override.yml
+compose.prod.yml
 compose.yml
 Dockerfile*
 justfile

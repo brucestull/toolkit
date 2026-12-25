@@ -1,4 +1,4 @@
-# homelab toolkit app — DEV (as-is) / STAGING (via compose.prod.yml).
+# homelab toolkit app — DEV (as-is) / STAGING and PROD (via compose.prod.yml).
 x-common-settings: &common-settings
   build:
     context: .

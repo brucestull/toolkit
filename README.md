@@ -114,6 +114,18 @@ $ just lint
 $ just lock
 ```
 
+## :ship: Update a server
+
+`update-toolkit.sh` updates DEV, STAGING or PROD over SSH, and can go back one version. It builds while the old
+version keeps running, checks that the new one is healthy, and otherwise puts the old one back. PROD only gets the
+version that already runs on STAGING, after a database backup.
+
+```shell
+$ ./update-toolkit.sh staging
+$ ./update-toolkit.sh prod
+$ ./update-toolkit.sh prod undo
+```
+
 ## `just` Commands
 
 ```shell

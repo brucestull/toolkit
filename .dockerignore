@@ -8,6 +8,7 @@ Dockerfile*
 justfile
 LICENSE
 README.md
+update-toolkit.sh
 # Built inside the image by collectstatic; a host copy would only be stale.
 static/
 # Local uploads (gitignored).

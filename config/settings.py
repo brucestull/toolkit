@@ -82,6 +82,7 @@ INSTALLED_APPS += [
     "dj_google_calendar",
     "dj_encrypted_notes",
     "dj_tasks",
+    "dj_mem_care",
 ]
 
 LOGIN_URL = "admin:login"

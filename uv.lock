@@ -468,6 +468,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "dj-mem-care"
+version = "0.1.0"
+source = { git = "https://github.com/brucestull/dj-mem-care.git?rev=v0.1.0#0640ab5bc6551a10812d9749f8ec3a5890879b76" }
+dependencies = [
+    { name = "django" },
+]
+
+[[package]]
 name = "dj-skills"
 version = "0.6.0"
 source = { git = "https://github.com/brucestull/dj-skills.git?rev=v0.6.0#fa250058968aca1958bb032f39c434e8d5562854" }
@@ -1123,6 +1131,7 @@ dependencies = [
     { name = "dj-app-tracker" },
     { name = "dj-encrypted-notes" },
     { name = "dj-google-calendar" },
+    { name = "dj-mem-care" },
     { name = "dj-skills" },
     { name = "dj-tasks" },
     { name = "django" },
@@ -1154,6 +1163,7 @@ requires-dist = [
     { name = "dj-app-tracker", git = "https://github.com/brucestull/dj-app-tracker.git?rev=v0.1.0" },
     { name = "dj-encrypted-notes", git = "https://github.com/brucestull/dj-encrypted-notes.git?rev=v0.1.1" },
     { name = "dj-google-calendar", git = "https://github.com/brucestull/dj-google-calendar.git?rev=v0.1.0" },
+    { name = "dj-mem-care", git = "https://github.com/brucestull/dj-mem-care.git?rev=v0.1.0" },
     { name = "dj-skills", git = "https://github.com/brucestull/dj-skills.git?rev=v0.6.0" },
     { name = "dj-tasks", git = "https://github.com/brucestull/dj-tasks.git?rev=v0.1.1" },
     { name = "django", specifier = "<6.1" },

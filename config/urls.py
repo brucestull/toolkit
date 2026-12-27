@@ -36,6 +36,7 @@ urlpatterns = [
     path("app-tracker/", include("app_tracker.urls")),
     path("notes/", include("dj_encrypted_notes.urls")),
     path("tasks/", include("dj_tasks.urls")),
+    path("warcraft/", include("dj_warcraft.urls")),
 ]
 
 if settings.DEBUG:

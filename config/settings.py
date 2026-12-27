@@ -83,6 +83,7 @@ INSTALLED_APPS += [
     "dj_encrypted_notes",
     "dj_tasks",
     "dj_mem_care",
+    "dj_warcraft",
 ]
 
 LOGIN_URL = "admin:login"

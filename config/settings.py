@@ -102,6 +102,13 @@ DJ_GOOGLE_CALENDAR_TOKEN_FILE = env.str(
     default=str(BASE_DIR / ".secrets" / "google-token.json"),
 )
 
+# Battle.net API key for sync_warcraft (JSON with client_id and client_secret).
+# Kept in .secrets/ for the same reasons as the Google login above.
+DJ_WARCRAFT_BATTLENET_FILE = env.str(
+    "DJ_WARCRAFT_BATTLENET_FILE",
+    default=str(BASE_DIR / ".secrets" / "battlenet.json"),
+)
+
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",

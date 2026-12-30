@@ -496,8 +496,8 @@ dependencies = [
 
 [[package]]
 name = "dj-warcraft"
-version = "0.2.0"
-source = { git = "https://github.com/brucestull/dj-warcraft.git?rev=v0.2.0#3cba302510a576cf64c554596ca9a548884660cb" }
+version = "0.3.0"
+source = { git = "https://github.com/brucestull/dj-warcraft.git?rev=v0.3.0#6158a8687930a91ed3bbd285663545ad2b73ead7" }
 dependencies = [
     { name = "django" },
 ]
@@ -1175,7 +1175,7 @@ requires-dist = [
     { name = "dj-mem-care", git = "https://github.com/brucestull/dj-mem-care.git?rev=v0.1.0" },
     { name = "dj-skills", git = "https://github.com/brucestull/dj-skills.git?rev=v0.6.0" },
     { name = "dj-tasks", git = "https://github.com/brucestull/dj-tasks.git?rev=v0.1.1" },
-    { name = "dj-warcraft", git = "https://github.com/brucestull/dj-warcraft.git?rev=v0.2.0" },
+    { name = "dj-warcraft", git = "https://github.com/brucestull/dj-warcraft.git?rev=v0.3.0" },
     { name = "django", specifier = "<6.1" },
     { name = "django-browser-reload" },
     { name = "django-click" },

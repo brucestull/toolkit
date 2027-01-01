@@ -122,4 +122,4 @@ dj-google-calendar = { git = "https://github.com/brucestull/dj-google-calendar.g
 dj-encrypted-notes = { git = "https://github.com/brucestull/dj-encrypted-notes.git", rev = "v0.1.1" }
 dj-mem-care = { git = "https://github.com/brucestull/dj-mem-care.git", rev = "v0.1.0" }
 dj-tasks = { git = "https://github.com/brucestull/dj-tasks.git", rev = "v0.1.1" }
-dj-warcraft = { git = "https://github.com/brucestull/dj-warcraft.git", rev = "v0.3.0" }
+dj-warcraft = { git = "https://github.com/brucestull/dj-warcraft.git", rev = "v0.4.0" }
